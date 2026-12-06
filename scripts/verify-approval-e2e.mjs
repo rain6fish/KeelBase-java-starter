@@ -125,8 +125,8 @@ async function verify() {
   if (!confirmed) throw new Error('未捕获 confirmation_request（写确认门控未触发？）');
   console.log('[verify] 确认门控 → 批准 → 流完成');
 
-  // 断言 Java 审批收到委托身份决定（请求 1 由 pending 变为已决 + decidedBy != anonymous）
   // Poll instead of a single fixed sleep: the decision lands asynchronously.
+  // 断言 Java 审批收到委托身份决定（请求 1 由 pending 变为已决 + decidedBy != anonymous）
   // 轮询而不是固定睡一次：决定是异步落地的。
   const deadline = Date.now() + 10_000;
   let req = null;

@@ -122,8 +122,8 @@ async function verify() {
   if (!confirmed) throw new Error('未捕获 confirmation_request（写确认门控未触发？）');
   console.log('[verify] 确认门控 → 批准 → 流完成');
 
-  // 断言 Java PM 收到带委托身份的写任务（**本次新出现**的任务，createdBy != anonymous）
   // Poll instead of a single fixed sleep: the write lands asynchronously.
+  // 断言 Java PM 收到带委托身份的写任务（**本次新出现**的任务，createdBy != anonymous）
   // 轮询而不是固定睡一次：写入是异步落地的。
   const deadline = Date.now() + 10_000;
   let createdTask = null;
